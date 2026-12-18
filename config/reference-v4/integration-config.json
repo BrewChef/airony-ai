@@ -1,0 +1,13 @@
+{
+    "api_url": "http://127.0.0.1:11434/api/chat",
+    "model": "qwen4:35b-a3b-best-effort",
+    "think": "high",
+    "keep_alive": "30m",
+    "api_timeout_seconds": 7200,
+    "max_tool_calls": 8,
+    "executor_timeout_seconds": 45,
+    "options": {
+        "seed": 42,
+        "num_predict": 12288
+    }
+}

@@ -1,0 +1,27 @@
+{
+    "listen_host": "172.30.42.1",
+    "listen_port": 8090,
+    "allowed_clients": [
+        "172.30.42.2"
+    ],
+    "api_key_file": "api.key",
+    "max_concurrent_requests": 1,
+    "max_request_bytes": 2097152,
+    "models": {
+        "qwen4-best-effort-pytools": {
+            "model": "qwen4:35b-a3b-best-effort",
+            "think": "high",
+            "options": {}
+        },
+        "qwen3.8-q4-pytools": {
+            "model": "qwen3.8:27b",
+            "think": "default",
+            "options": {}
+        },
+        "qwen3.8-q8-pytools": {
+            "model": "qwen3.8:27b-q8_0",
+            "think": "default",
+            "options": {}
+        }
+    }
+}

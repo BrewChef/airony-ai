@@ -1,0 +1,44 @@
+services:
+  ollama:
+    image: ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd # v0.40.21
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_FLASH_ATTENTION=1
+      - OLLAMA_KV_CACHE_TYPE=f16
+      - OLLAMA_KEEP_ALIVE=30m
+      - LLAMA_ARG_LOAD_MODE=none
+      - LLAMA_ARG_CPU_MOE=0
+      - LLAMA_ARG_MOE_CACHE_MIB=0
+      - LLAMA_ARG_MOE_CACHE_CPU_SHARE=1.00
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui@sha256:701dac4f0be2877a5a5907d65f0a04b68e4b9ad2238ab088c295af626df65af5 # v0.14.0
+    container_name: open-webui
+    restart: unless-stopped
+    ports:
+      - "3000:8080"
+    volumes:
+      - open_webui_data:/app/backend/data
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - AIOHTTP_CLIENT_TIMEOUT=7200
+    depends_on:
+      - ollama
+
+volumes:
+  ollama_data:
+  open_webui_data:
+    name: airony_webui_0140_data
+    external: true

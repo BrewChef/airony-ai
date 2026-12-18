@@ -1,0 +1,19 @@
+[
+    {
+        "type": "function",
+        "function": {
+            "name": "execute_python",
+            "description": "Execute Python code in an isolated scientific computing environment and return the actual execution result.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "description": "Complete Python code. Use print() to return results."
+                    }
+                },
+                "required": ["code"]
+            }
+        }
+    }
+]

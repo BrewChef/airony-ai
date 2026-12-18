@@ -1,0 +1,26 @@
+{
+    "socket_path": "/run/airony/backend.sock",
+    "socket_mode": "0660",
+    "allowed_peer_uid": 995,
+    "max_request_bytes": 2097152,
+    "request_read_timeout_seconds": 10,
+    "max_concurrent_requests": 1,
+    "keep_alive": "30m",
+    "models": {
+        "qwen4-best-effort-pytools": {
+            "model": "qwen4:35b-a3b-best-effort",
+            "think": "high",
+            "options": {}
+        },
+        "qwen3.8-q4-pytools": {
+            "model": "qwen3.8:27b",
+            "think": "default",
+            "options": {}
+        },
+        "qwen3.8-q8-pytools": {
+            "model": "qwen3.8:27b-q8_0",
+            "think": "default",
+            "options": {}
+        }
+    }
+}

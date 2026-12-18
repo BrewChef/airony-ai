@@ -1,0 +1,14 @@
+{
+    "docker": "/usr/bin/docker",
+    "image": "sha256:4b5782487e1acf94f8d34fcc67f1a7f75b0903c295a4afd0570d97704bf87856",
+    "timeout_seconds": 30,
+    "max_output_bytes": 65536,
+    "max_code_bytes": 65536,
+    "cpus": 2,
+    "memory": "2g",
+    "memory_swap": "2g",
+    "pids_limit": 64,
+    "tmpfs_size": "128m",
+    "network": "none",
+    "user": "10001:10001"
+}

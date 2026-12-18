@@ -1,0 +1,38 @@
+[Unit]
+Description=Airony Backend - Model Integration and Python Executor
+After=docker.service systemd-tmpfiles-setup.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=airony-backend
+Group=airony-backend
+SupplementaryGroups=docker airony-ipc
+WorkingDirectory=/opt/airony/backend
+
+ExecStartPre=/usr/bin/rm -f /run/airony/backend.sock
+ExecStart=/usr/bin/python3 -B /opt/airony/backend/backend.py
+ExecStopPost=/usr/bin/rm -f /run/airony/backend.sock
+
+Restart=on-failure
+RestartSec=5
+UMask=0027
+
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/run/airony
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

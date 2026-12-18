@@ -1,0 +1,39 @@
+# Airony - sensitive and generated files
+
+# Credentials and private configuration
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.json
+secrets/
+gateway-config.json
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Databases and runtime data
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sock
+*.log
+
+# Model weights
+*.gguf
+*.safetensors
+
+# Backup archives
+*.tar
+*.tar.gz
+*.tgz
+*.pcap
+*.pcapng

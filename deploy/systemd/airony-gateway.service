@@ -1,0 +1,35 @@
+[Unit]
+Description=Airony Gateway - OpenAI Compatible API
+After=docker.service airony-backend.service
+Requires=airony-backend.service
+
+[Service]
+Type=simple
+User=airony-gateway
+Group=airony-gateway
+SupplementaryGroups=airony-ipc
+WorkingDirectory=/opt/airony/gateway
+
+ExecStart=/usr/bin/python3 -B /opt/airony/gateway/gateway.py
+
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target
